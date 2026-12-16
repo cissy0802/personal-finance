@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Personal Finance · Day 25 · Couples &amp; Marriage Financial Architecture</title>
+<style>
+:root{
+  --bg:#f4f7f6; --card:#ffffff; --ink:#16302b; --muted:#5b6f6a;
+  --teal:#0f766e; --teal-d:#0b5850; --gold:#b8863b; --line:#e2ebe8;
+  --warn-bg:#fbf3e7; --warn-line:#e7cfa3; --do-bg:#eef6f3;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
+  line-height:1.75;-webkit-font-smoothing:antialiased;overflow-wrap:break-word;
+}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 72px}
+header.top{border-bottom:2px solid var(--teal);padding-bottom:20px;margin-bottom:8px}
+.kicker{display:inline-flex;gap:10px;align-items:center;font-size:13px;letter-spacing:.04em;color:var(--teal);font-weight:600;text-transform:uppercase}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+h1{font-size:29px;line-height:1.25;margin:12px 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:15px;margin:0}
+.meta{color:var(--muted);font-size:13px;margin-top:10px}
+.lede{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--teal);
+  border-radius:10px;padding:18px 20px;margin:26px 0 34px;font-size:15.5px;color:#26433c}
+.lede b{color:var(--teal-d)}
+h2.section{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  margin:40px 0 16px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:22px 22px 8px;margin:16px 0;box-shadow:0 1px 2px rgba(20,50,45,.03)}
+.card .num{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--teal);
+  border-radius:20px;padding:2px 11px;letter-spacing:.03em}
+.card h3{font-size:20px;margin:12px 0 4px;letter-spacing:-.01em}
+.card .en{color:var(--muted);font-size:13px;font-weight:500;margin:0 0 12px}
+.oneline{font-size:15.5px;font-weight:600;color:var(--teal-d);
+  background:#f0f6f4;border-radius:8px;padding:10px 14px;margin:0 0 14px}
+.card p{margin:12px 0}
+.card p .lbl{font-weight:700;color:var(--ink)}
+strong{color:var(--teal-d)}
+.formula{font-size:16px;text-align:center;background:#f7faf9;border:1px dashed var(--line);
+  border-radius:8px;padding:12px;margin:12px 0;color:var(--teal-d);font-weight:600}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#f0f6f4;color:var(--teal-d);font-weight:700;font-size:13px;letter-spacing:.03em}
+td.rate{font-weight:700;color:var(--ink)}
+td.yr{color:var(--teal-d);font-weight:600}
+tr:last-child td{border-bottom:none}
+.miss{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:8px;
+  padding:11px 14px;margin:12px 0;font-size:14.5px}
+.miss .lbl{color:#9a6a1e;font-weight:700}
+.do{background:var(--do-bg);border:1px solid #cfe4dd;border-radius:8px;
+  padding:11px 14px;margin:12px 0 16px;font-size:14.5px}
+.do .lbl{color:var(--teal-d);font-weight:700}
+.tech{background:#eef2f7;border:1px solid #cdd8e6;border-left:3px solid #3a5a8c;
+  border-radius:12px;padding:18px 22px;margin:28px 0}
+.tech h4{margin:0 0 3px;color:#2f4a75;font-size:16.5px}
+.tech .cap{color:var(--muted);font-size:12.5px;margin:0 0 12px}
+.tech ul{margin:8px 0 2px;padding-left:20px}
+.tech li{margin:9px 0;font-size:14.5px}
+.tech b{color:#2f4a75}
+.ratios{list-style:none;padding:0;margin:10px 0}
+.ratios li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.ratios li:last-child{border:none}
+.ratios b{color:var(--teal-d)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:2px 18px;margin:10px 0}
+details[open]{background:#fbfdfc}
+summary{cursor:pointer;font-weight:600;padding:14px 0;color:var(--ink);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";color:var(--teal);margin-right:10px;display:inline-block;transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+details .body{padding:0 0 16px;color:#3a544d;font-size:14.5px;border-top:1px solid var(--line);margin-top:2px;padding-top:12px}
+.disc{margin-top:40px;padding:16px 18px;background:#eef1f0;border-radius:10px;
+  color:var(--muted);font-size:12.5px;line-height:1.65}
+.note{font-size:13px;color:var(--muted);font-style:normal}
+.takeaways{counter-reset:tk;list-style:none;margin:0 0 8px;padding:0;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:12px}
+.takeaways li{counter-increment:tk;position:relative;margin:0;padding:11px 18px 11px 52px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.75}
+.takeaways li:first-child{border-top:none}
+.takeaways li::before{content:counter(tk,decimal-leading-zero);position:absolute;left:18px;top:12px;font-size:12.5px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<span class="kicker">Personal Finance <span class="dot"></span> Day 25</span>
+<h1>Couples &amp; Marriage Financial Architecture</h1>
+<p class="sub">Two people's money is not one person's money times two: how to split accounts, how to file, who owns what, and how to stay aligned every month.</p>
+<p class="meta">Personal Finance · Couples &amp; Marriage Financial Architecture　|　2026-12-16</p>
+</header>
+<div class="lede">
+Legally, a marriage is first a <b>financial contract</b>, and most people sign it without reading the terms. The moment you marry, your filing status, who owns what, the beneficiaries of your retirement accounts, and the rules for splitting everything at divorce or death are all rewritten by state law and federal tax law. Money is also one of the most common sources of conflict between partners, and the fight is rarely about the numbers. It is about <strong>default rules nobody said out loud</strong>. This issue lays the defaults on the table: design the accounts, then the taxes, then the property rules, and finally a 30-minute monthly alignment ritual.
+</div>
+<h2 class="section">Four pieces of the architecture</h2>
+<!-- 1 -->
+<div class="card">
+<span class="num">Point 1</span>
+<h3>Three accounts: yours, mine, ours</h3>
+<p class="en">Yours, Mine, Ours — and Proportional Funding</p>
+<div class="oneline">Shared costs run through a joint account, personal spending through personal accounts. How much each partner puts in is a design question, not a moral one.</div>
+<p><span class="lbl">Mechanism.</span> Merge everything and every purchase can turn into an audit. Keep everything separate and nobody owns the shared goals. The three-account setup separates the two sources of friction: a <strong>joint account</strong> pays rent or mortgage, groceries, childcare and shared goals; <strong>two personal accounts</strong> are spent freely, no explanations owed. Only one thing is left to negotiate: how much each person funds the joint account.</p>
+<p><span class="lbl">Action.</span> Three funding rules. Pick by the size of the income gap:</p>
+<table>
+<thead><tr><th>Rule</th><th>Formula</th><th>Fits</th></tr></thead>
+<tbody>
+<tr><td class="rate">50/50</td><td>Each pays half of shared costs</td><td class="yr">Similar incomes</td></tr>
+<tr><td class="rate">Proportional</td><td>Your share = shared costs × your after-tax income ÷ combined after-tax income</td><td class="yr">A clear income gap</td></tr>
+<tr><td class="rate">Full pool</td><td>All income goes to the joint pool; each gets an equal monthly allowance</td><td class="yr">One partner paused work; young-kid years</td></tr>
+</tbody>
+</table>
+<p class="note">Use <strong>after-tax</strong> income for the ratio. Pre-tax figures overstate what the higher-bracket partner can actually spend. Don't track household progress in "multiples of household income" either. Use <strong>household net worth ÷ annual household spending</strong> and the household <strong>savings rate</strong>. Savings here means <strong>money not spent and actually invested</strong>, not a balance sitting in a bank account.</p>
+<div class="miss"><span class="lbl">Common mistake:</span> insisting on a strict 50/50 split despite a big income gap. It looks fair, but the lower earner pays half the rent and has almost nothing left to save, so the two partners' financial security drifts further apart. In a marriage, that imbalance usually ends up on both of you.</div>
+<div class="do"><span class="lbl">Try this week:</span> list your shared expenses and compute each person's contribution under all three rules. <b>Question:</b> which rule makes you both feel it is fair without keeping score?</div>
+</div>
+<!-- 2 -->
+<div class="card">
+<span class="num">Point 2</span>
+<h3>The marriage tax: joint vs separate, penalty or bonus</h3>
+<p class="en">MFJ vs MFS — the Marriage Penalty and Bonus</p>
+<div class="oneline">Couples with very different incomes often pay less tax once married. Two high earners can pay more, because some brackets and thresholds are not doubled.</div>
+<p><span class="lbl">Mechanism.</span> A married couple in the US can file only MFJ (Married Filing Jointly) or MFS (Married Filing Separately), and your status on <strong>December 31</strong> applies to the whole year. The lower joint brackets are roughly twice as wide as the single ones. When one income is high and the other low, the high earner gets pulled down into lower brackets. That is the <strong>marriage bonus</strong>. But the top two brackets, the SALT (State and Local Tax) deduction cap, and the NIIT (the 3.8% Net Investment Income Tax) threshold are <strong>not double the single amounts</strong>. Stack two similar high incomes and you get a <strong>marriage penalty</strong>.</p>
+<p><span class="lbl">Action.</span> File jointly by default. Filing separately usually costs more: several credits are restricted, direct Roth IRA contributions are all but closed, and if one spouse itemizes the other must too. Run both versions in tax software only in three cases: ① one spouse repays student loans on an income-driven plan; ② one spouse has large medical bills that must clear a floor set as a share of AGI (Adjusted Gross Income); ③ you want to wall off a spouse's tax risk, since both signers of a joint return are <strong>jointly and severally liable</strong> for all of it.</p>
+<p class="note">US vs China: Chinese individual income tax is assessed per person, with no joint filing. Some special additional deductions, such as mortgage interest and children's education, can be divided between spouses by agreement.</p>
+<div class="miss"><span class="lbl">Common mistake:</span> delaying marriage, or staying technically apart, to dodge the "marriage penalty." The penalty exists only for certain income combinations, and most couples get a bonus. Restructuring a marriage around taxes usually gives up property, inheritance and medical-decision protections worth far more than the tax saved.</div>
+<div class="do"><span class="lbl">Try this week:</span> rerun last year's numbers both ways, joint and separate. <b>Question:</b> are you a bonus couple or a penalty couple, and which single rule drives most of the gap?</div>
+</div>
+<!-- 3 -->
+<div class="card">
+<span class="num">Point 3</span>
+<h3>The default property contract: community property, step-up, and prenups</h3>
+<p class="en">Community Property, Step-Up in Basis, and Prenups</p>
+<div class="oneline">Your state decides who owns money earned during the marriage and how cost basis resets at death. A prenup is the one formal tool for rewriting those defaults.</div>
+<p><span class="lbl">Mechanism.</span> The US has nine <strong>community property states</strong> (California, Texas, Washington, Arizona, Nevada, New Mexico, Idaho, Louisiana, Wisconsin). Money earned during the marriage generally belongs half to each spouse, whoever's name is on the account. A few other states let couples opt in. The rest are <strong>common-law states</strong>, where ownership follows title and divorce courts divide property "equitably." The difference matters most at death. Inherited assets get their cost basis reset to market value (<strong>step-up in basis</strong>). In a common-law state, jointly held marital assets usually get a step-up only on the deceased spouse's half. Community property gets <strong>both halves</strong> stepped up, which can sharply cut the capital-gains tax when the surviving spouse sells.</p>
+<p><span class="lbl">Action.</span> ① Premarital assets, inheritances and gifts are usually separate property, but once they are <strong>commingled</strong> with marital money (deposited into a joint account, used to pay down a joint mortgage) they can lose that status. To keep them separate, hold them in their own account and keep a paper trail. ② A prenup (or postnup, signed after the wedding) should be in writing with full financial disclosure on both sides, ideally with separate lawyers, and signed well before the wedding. It generally cannot decide child support. ③ For a 401(k) or other ERISA-governed plan (ERISA is the Employee Retirement Income Security Act), a spouse's rights <strong>cannot be waived in a prenup</strong>. The spouse must sign a separate consent after the marriage.</p>
+<p class="note">US vs China: China's Civil Code treats income earned during marriage as jointly owned by default, close to a nationwide community-property regime, and couples can change that by written agreement. China has no equivalent of the step-up. For which country's law governs cross-border assets, see Day 21.</p>
+<div class="miss"><span class="lbl">Common mistake:</span> treating a prenup as a sign of distrust. What it protects is often a third party: children from an earlier marriage, a family business, business partners. And having no prenup doesn't mean having no rules. It means you signed the one your state wrote for you.</div>
+<div class="do"><span class="lbl">Try this week:</span> find out which kind of state you live in, and tag every account as premarital, marital or inherited. <b>Question:</b> if you divorced or one of you died tomorrow, is the state's default split what you would choose?</div>
+</div>
+<!-- 4 -->
+<div class="card">
+<span class="num">Point 4</span>
+<h3>Put the invisible contributions on the books: care work and the 30-minute monthly</h3>
+<p class="en">Pricing Unpaid Care Work and the Monthly Money Meeting</p>
+<div class="oneline">The partner who steps back to care for family pays a compounding cost. A monthly check-in is the cheapest insurance against information asymmetry.</div>
+<p><span class="lbl">Mechanism.</span> When one partner cuts back to raise kids or care for parents, the visible cost is a few years of pay. The real cost also includes skipped retirement contributions and decades of their compounding, a lower pay trajectory after returning to work, and a thinner Social Security earnings record. All of it lands on one person while the benefit goes to the household. On top of that, couples often have <strong>financial information asymmetry</strong>: one person runs the money and the other doesn't know the accounts or passwords. If that partner dies, becomes disabled or leaves, the other is the most exposed.</p>
+<p><span class="lbl">Action.</span> Compensate the caregiving partner: the earning spouse funds a <strong>spousal IRA</strong> for them (when filing jointly, a spouse without earned income can contribute based on the other's earnings); keep personal allowances <strong>equal</strong>; make sure the caregiver also has life and disability coverage (Day 13). US Social Security also pays a spousal benefit of up to half of the other spouse's full retirement benefit. The 30-minute monthly meeting has a fixed agenda:</p>
+<div class="formula">5 min on the numbers → 10 min on big expenses in the next 30 days → 10 min on a monthly topic (rotate: insurance / taxes / beneficiaries) → 5 min for each person to raise one worry</div>
+<p>Also agree on a threshold: any single purchase above an amount you both set gets discussed first. Both of you should know every account and where the password vault is.</p>
+<div class="miss"><span class="lbl">Common mistake:</span> talking about money only after a fight. Money talks at peak emotion end in winners and losers. A fixed time and a fixed agenda turn money from a conflict topic into routine.</div>
+<div class="do"><span class="lbl">Try this week:</span> put a recurring 30-minute monthly meeting on the calendar, and make the first one just "each of us lists every account." <b>Question:</b> if the partner who runs the money were out of the picture tomorrow, how long would it take the other to take over?</div>
+</div>
+<div class="tech">
+<h4>A note for high-earning tech workers</h4>
+<p class="cap">One note per issue, focused on the specific situation of people paid in equity, with high tax burdens and volatile income.</p>
+<ul>
+<li><b>Dual-income tech couples are the most likely to land in the penalty zone.</b> Two similar high incomes run into the undoubled top bracket, a SALT cap that is the same for joint and single filers, and an undoubled NIIT threshold all at once, and RSU vesting and stock sales can push up the same year's income. Plan sales and exercises at the <strong>household</strong> level, not each person separately.</li>
+<li><b>In community property states, unvested equity may be partly community property.</b> For RSUs or options granted before the marriage and vesting after it, courts in California and other states often split premarital and marital portions by a time-of-service ratio. Spell this out in a prenup or divorce negotiation.</li>
+<li><b>Same industry = the same risk twice.</b> If both partners work in tech and both hold equity, the household's paychecks, stock and human capital can all ride the same industry cycle. Size the household emergency fund at the high end and measure concentration across the combined household.</li>
+<li><b>Update beneficiaries and benefit elections right after the wedding.</b> 401(k) beneficiaries and the two employers' health plans (who joins whose family plan, and the shared family HSA contribution limit) do not adjust themselves when you marry.</li>
+</ul>
+</div>
+<h2 class="section">Ten takeaways</h2>
+<ol class="takeaways">
+<li>A three-account setup puts shared costs in a joint account and lets each partner control a personal account, shrinking the negotiation to how much each one funds the joint account.</li>
+<li>With a clear income gap, fund the joint account in proportion to after-tax income; pre-tax ratios overstate what the higher-bracket partner can spend.</li>
+<li>Track household progress with household net worth divided by annual household spending and the household savings rate, not with multiples of household income.</li>
+<li>US filing status is set by marital status on December 31 for the whole year, and married couples can only file jointly or separately.</li>
+<li>Couples with one high and one low income often get a marriage bonus when filing jointly, while two similar high incomes can trigger a marriage penalty.</li>
+<li>The top two tax brackets, the SALT deduction cap and the NIIT threshold are not double the single amounts for joint filers, which drives most marriage penalties.</li>
+<li>In community property states, both halves of community property can get a step-up in basis when one spouse dies; in common-law states, joint property usually steps up only on the deceased spouse's half.</li>
+<li>Premarital assets commingled with marital money can lose their separate-property status, so keep them in their own account with a paper trail.</li>
+<li>A spouse's rights in a 401(k) cannot be waived in a prenup; the spouse must sign a separate consent after the marriage.</li>
+<li>A caregiving partner can be compensated through a spousal IRA under joint filing, equal allowances and their own life and disability coverage, and couples should hold a fixed-agenda 30-minute money meeting every month.</li>
+</ol>
+<h2 class="section">Going deeper</h2>
+<details>
+<summary>When should couples merge finances? Wait until marriage?</summary>
+<div class="body">The law rewrites the rules only at marriage, but financial entanglement starts much earlier: living together, sharing a lease, buying a car. A practical order is <strong>transparency first, merging later</strong>. First share incomes, debts and credit standing with each other (Day 6), then open a joint account for shared costs, and only then talk about combining assets. Unmarried partners have no spousal inheritance rights and no default medical-decision authority, so they need to put those documents in place themselves (Day 20).</div>
+</details>
+<details>
+<summary>Should the higher earner "deserve" a bigger personal allowance?</summary>
+<div class="body">That is a values question with no standard answer. Proportional funding settles how to split shared costs. Whether allowances are equal depends on whether you see the marriage as a partnership or a single unit. What to watch for is <strong>income turning into say</strong>: if one partner hesitates to raise spending needs because they earn less, the system balances on paper but the relationship is already out of balance.</div>
+</details>
+<details>
+<summary>What if a partner brings significant debt into the marriage?</summary>
+<div class="body">In common-law states, premarital debt generally stays with the individual. In community property states, debt taken on during the marriage may be treated as shared, and the rules vary a lot by state. The practical move: put all debts on the table before the wedding, agree on which account pays them (personal or joint), and attack high-interest debt first with the avalanche method from Day 5. Hidden debt hurts a relationship more than the debt itself.</div>
+</details>
+<details>
+<summary>Does this work for unmarried partners and blended families?</summary>
+<div class="body">The three-account setup and the monthly check-in apply fully. The tax and property parts don't apply or get more complicated. Cohabiting partners each file as single and have no community-property protection. Blended families often have to balance a new spouse against children from an earlier marriage, which makes prenups, trusts and beneficiary designations matter more. In these cases, work with a lawyer who knows your state's rules.</div>
+</details>
+<div class="disc">
+This site offers evidence-based personal-finance <strong>education</strong>, not personalized investment, tax or legal advice. Marital property, prenups and filing status depend heavily on your state's law and the current year's tax rules, so consult a licensed attorney and tax professional before acting. The funding rules and meeting agenda here are illustrative frameworks, not tailored to anyone's situation. The default backdrop is US accounts and tax law, with US–China differences flagged.
+</div>
+</div>
+<script src="https://hub.cissychen.com/comments.js" defer></script>
+<script src="https://hub.cissychen.com/search.js" defer></script>
+<script src="https://hub.cissychen.com/index-button.js" defer></script>
+<script src="https://hub.cissychen.com/i18n-tts.js" defer></script>
+</body>
+</html>

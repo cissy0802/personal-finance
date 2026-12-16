@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>个人理财 · Day 25 · 伴侣与婚姻财务架构</title>
+<style>
+:root{
+  --bg:#f4f7f6; --card:#ffffff; --ink:#16302b; --muted:#5b6f6a;
+  --teal:#0f766e; --teal-d:#0b5850; --gold:#b8863b; --line:#e2ebe8;
+  --warn-bg:#fbf3e7; --warn-line:#e7cfa3; --do-bg:#eef6f3;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Noto Sans SC",system-ui,sans-serif;
+  line-height:1.75;-webkit-font-smoothing:antialiased;overflow-wrap:break-word;
+}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 72px}
+header.top{border-bottom:2px solid var(--teal);padding-bottom:20px;margin-bottom:8px}
+.kicker{display:inline-flex;gap:10px;align-items:center;font-size:13px;letter-spacing:.04em;color:var(--teal);font-weight:600;text-transform:uppercase}
+.kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+h1{font-size:29px;line-height:1.25;margin:12px 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:15px;margin:0}
+.meta{color:var(--muted);font-size:13px;margin-top:10px}
+.lede{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--teal);
+  border-radius:10px;padding:18px 20px;margin:26px 0 34px;font-size:15.5px;color:#26433c}
+.lede b{color:var(--teal-d)}
+h2.section{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  margin:40px 0 16px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:22px 22px 8px;margin:16px 0;box-shadow:0 1px 2px rgba(20,50,45,.03)}
+.card .num{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--teal);
+  border-radius:20px;padding:2px 11px;letter-spacing:.03em}
+.card h3{font-size:20px;margin:12px 0 4px;letter-spacing:-.01em}
+.card .en{color:var(--muted);font-size:13px;font-weight:500;margin:0 0 12px}
+.oneline{font-size:15.5px;font-weight:600;color:var(--teal-d);
+  background:#f0f6f4;border-radius:8px;padding:10px 14px;margin:0 0 14px}
+.card p{margin:12px 0}
+.card p .lbl{font-weight:700;color:var(--ink)}
+strong{color:var(--teal-d)}
+.formula{font-size:16px;text-align:center;background:#f7faf9;border:1px dashed var(--line);
+  border-radius:8px;padding:12px;margin:12px 0;color:var(--teal-d);font-weight:600}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#f0f6f4;color:var(--teal-d);font-weight:700;font-size:13px;letter-spacing:.03em}
+td.rate{font-weight:700;color:var(--ink)}
+td.yr{color:var(--teal-d);font-weight:600}
+tr:last-child td{border-bottom:none}
+.miss{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:8px;
+  padding:11px 14px;margin:12px 0;font-size:14.5px}
+.miss .lbl{color:#9a6a1e;font-weight:700}
+.do{background:var(--do-bg);border:1px solid #cfe4dd;border-radius:8px;
+  padding:11px 14px;margin:12px 0 16px;font-size:14.5px}
+.do .lbl{color:var(--teal-d);font-weight:700}
+.tech{background:#eef2f7;border:1px solid #cdd8e6;border-left:3px solid #3a5a8c;
+  border-radius:12px;padding:18px 22px;margin:28px 0}
+.tech h4{margin:0 0 3px;color:#2f4a75;font-size:16.5px}
+.tech .cap{color:var(--muted);font-size:12.5px;margin:0 0 12px}
+.tech ul{margin:8px 0 2px;padding-left:20px}
+.tech li{margin:9px 0;font-size:14.5px}
+.tech b{color:#2f4a75}
+.ratios{list-style:none;padding:0;margin:10px 0}
+.ratios li{padding:8px 0;border-bottom:1px dashed var(--line)}
+.ratios li:last-child{border:none}
+.ratios b{color:var(--teal-d)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:2px 18px;margin:10px 0}
+details[open]{background:#fbfdfc}
+summary{cursor:pointer;font-weight:600;padding:14px 0;color:var(--ink);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";color:var(--teal);margin-right:10px;display:inline-block;transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+details .body{padding:0 0 16px;color:#3a544d;font-size:14.5px;border-top:1px solid var(--line);margin-top:2px;padding-top:12px}
+.disc{margin-top:40px;padding:16px 18px;background:#eef1f0;border-radius:10px;
+  color:var(--muted);font-size:12.5px;line-height:1.65}
+.note{font-size:13px;color:var(--muted);font-style:normal}
+.takeaways{counter-reset:tk;list-style:none;margin:0 0 8px;padding:0;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:12px}
+.takeaways li{counter-increment:tk;position:relative;margin:0;padding:11px 18px 11px 52px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.75}
+.takeaways li:first-child{border-top:none}
+.takeaways li::before{content:counter(tk,decimal-leading-zero);position:absolute;left:18px;top:12px;font-size:12.5px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<span class="kicker">个人理财 <span class="dot"></span> Day 25</span>
+<h1>伴侣与婚姻财务架构</h1>
+<p class="sub">两个人的钱不是一个人的钱乘以二：账户怎么分、税怎么报、产权归谁、每月怎么对齐。</p>
+<p class="meta">Personal Finance · Couples &amp; Marriage Financial Architecture　|　2026-12-16</p>
+</header>
+<div class="lede">
+婚姻在法律上首先是一份<b>财务合同</b>——只是大多数人签的时候没读条款。结婚那一刻，你的报税身份、财产归属、退休账户受益人、离婚和身故时的分配规则，全部被州法和联邦税法自动改写了。钱也是伴侣冲突最常见的来源之一，而吵架的往往不是数字本身，是<strong>没说清的默认规则</strong>。这一期把默认条款摊开：先设计账户，再看税，再看产权，最后建一个每月 30 分钟的对齐机制。
+</div>
+<h2 class="section">四块架构</h2>
+<!-- 1 -->
+<div class="card">
+<span class="num">要点 1</span>
+<h3>三账户制：你的、我的、我们的</h3>
+<p class="en">Yours, Mine, Ours — and Proportional Funding</p>
+<div class="oneline">共同支出走共同账户，个人消费走个人账户；注入比例是设计问题，不是道德问题。</div>
+<p><span class="lbl">机制。</span>全部合并，任何一笔消费都可能变成审查；全部分开，共同目标没人负责。三账户制把两种冲突源隔开：<strong>共同账户</strong>付房租房贷、吃饭、育儿、共同目标；<strong>两个个人账户</strong>各自花、不用解释。真正要谈的只剩一件事：每人往共同账户注入多少。</p>
+<p><span class="lbl">可执行。</span>三种注入规则，按收入差距选：</p>
+<table>
+<thead><tr><th>规则</th><th>算法</th><th>适合</th></tr></thead>
+<tbody>
+<tr><td class="rate">均摊</td><td>共同支出各付一半</td><td class="yr">双方收入接近</td></tr>
+<tr><td class="rate">比例注入</td><td>你的注入 = 共同支出 × 你的税后收入 ÷ 双方税后收入合计</td><td class="yr">收入差距明显</td></tr>
+<tr><td class="rate">全合并</td><td>收入全进共同池，每人每月领等额零花</td><td class="yr">一方暂停工作、育儿期</td></tr>
+</tbody>
+</table>
+<p class="note">比例要用<strong>税后</strong>收入算：按税前算，会高估高税档一方的可支配额。家庭进度同样别用「几倍家庭年收入」，用<strong>家庭净值 ÷ 家庭年支出</strong>和家庭<strong>储蓄率</strong>——储蓄指<strong>没花掉、并且投出去的钱</strong>，不是躺在银行里的存款。</p>
+<div class="miss"><span class="lbl">常见误区：</span>收入差距很大还坚持 AA 制。表面公平，结果是收入低的一方付完一半房租后几乎存不下钱，两人的财务安全感越拉越远——而婚姻里这份不平衡最后往往还是两个人一起承担。</div>
+<div class="do"><span class="lbl">本周一试：</span>列出你们的共同支出清单，按三种规则各算一遍注入额。<b>思考题：</b>哪种规则让你们俩都觉得「不用记账也公平」？</div>
+</div>
+<!-- 2 -->
+<div class="card">
+<span class="num">要点 2</span>
+<h3>婚姻税：合报 vs 分报，惩罚还是红利</h3>
+<p class="en">MFJ vs MFS — the Marriage Penalty and Bonus</p>
+<div class="oneline">收入差距大的夫妻结婚往往少交税，两个高收入者结婚可能多交——差别来自税档和门槛没有翻倍。</div>
+<p><span class="lbl">机制。</span>美国已婚者只能选 MFJ（Married Filing Jointly，夫妻合并申报）或 MFS（Married Filing Separately，夫妻分别申报），身份按<strong>当年 12 月 31 日</strong>的婚姻状态定全年。合报的低税档宽度大致是单身的两倍，收入一高一低时，高的一方被「摊平」进更低税档，这是<strong>婚姻红利</strong>。但最高两档、SALT（State and Local Tax，州与地方税）抵扣上限、NIIT（Net Investment Income Tax，3.8% 投资净收入税）门槛都<strong>不是单身的两倍</strong>，两份相近的高收入叠在一起就出现<strong>婚姻惩罚</strong>。</p>
+<p><span class="lbl">可执行。</span>默认合报；分报一般更贵（多项抵免受限、Roth IRA 直接供款几乎关闭、一方逐项扣除另一方也必须逐项），只在三种情况值得用报税软件两种都算一遍：① 一方按收入驱动计划还学贷；② 一方有大额医疗支出，需跨过按 AGI（调整后总收入）比例的门槛；③ 想隔离对方税务风险——合报时双方对整份申报<strong>连带负责</strong>。</p>
+<p class="note">中美差异：中国个税以个人为单位，没有合并申报；部分专项附加扣除（如房贷利息、子女教育）可在夫妻间约定分摊。</p>
+<div class="miss"><span class="lbl">常见误区：</span>因为「婚姻惩罚」推迟结婚或假装分开。惩罚只对特定收入组合存在，多数夫妻拿到的是红利；为税改变婚姻安排，失去的产权、继承与医疗决策保护通常远大于省下的税。</div>
+<div class="do"><span class="lbl">本周一试：</span>用去年的数据把合报、分报各模拟一次。<b>思考题：</b>你们是红利型还是惩罚型？差额主要来自哪一条规则？</div>
+</div>
+<!-- 3 -->
+<div class="card">
+<span class="num">要点 3</span>
+<h3>产权的默认合同：共有财产州、step-up 与婚前协议</h3>
+<p class="en">Community Property, Step-Up in Basis, and Prenups</p>
+<div class="oneline">住在哪个州，决定了婚后的钱默认归谁、去世时税基怎么重置；婚前协议是改写默认条款的唯一正式工具。</div>
+<p><span class="lbl">机制。</span>美国有九个<strong>共有财产州</strong>（加州、得州、华盛顿州、亚利桑那、内华达、新墨西哥、爱达荷、路易斯安那、威斯康星），婚后所得原则上双方各一半，不论写在谁名下；另有几州允许选择加入。其余是<strong>普通法州</strong>，按名下归属，离婚时法院按「公平」原则分割。差别在身故时最值钱：继承资产的成本基础会重置为当时市价（<strong>step-up in basis</strong>，税基重置），普通法州夫妻共同持有的资产通常只有去世一方那一半重置，共有财产则<strong>两半都重置</strong>，在世配偶卖出时的资本利得税可能大幅降低。</p>
+<p><span class="lbl">可执行。</span>① 婚前财产、继承与赠与通常是个人财产，但一旦和共同资金<strong>混用</strong>（存进共同账户、拿来还共同房贷）就可能失去个人属性——想保留就单独开户、留痕。② 婚前协议（Prenup，婚后签的叫 Postnup）要书面、双方完整披露财务、最好各请律师、婚礼前留足时间签；它通常不能约定子女抚养。③ 401(k) 等受 ERISA（雇员退休收入保障法）保护的账户，配偶的权利<strong>婚前协议放弃无效</strong>，须婚后由配偶另签同意书。</p>
+<p class="note">中美差异：中国《民法典》默认婚后所得为夫妻共同财产，接近全国性的共有财产制，可书面约定改变；中国没有对应的 step-up 机制。跨境资产的产权适用哪国法律，见 Day 21。</p>
+<div class="miss"><span class="lbl">常见误区：</span>以为婚前协议只是「不信任对方」。它真正保护的常是第三方——前一段婚姻的子女、家族企业、合伙人；而且没有协议并不等于没有规则，只是用了州法替你写好的那一份。</div>
+<div class="do"><span class="lbl">本周一试：</span>查清你们所在州属于哪一类，并把每个账户标上「婚前 / 婚后 / 继承」。<b>思考题：</b>如果明天离婚或一方去世，州法的默认分配是你们想要的吗？</div>
+</div>
+<!-- 4 -->
+<div class="card">
+<span class="num">要点 4</span>
+<h3>让看不见的贡献上账：照护劳动与每月 30 分钟</h3>
+<p class="en">Pricing Unpaid Care Work and the Monthly Money Meeting</p>
+<div class="oneline">暂停工作照顾家庭的一方付出的是复利成本；每月对齐一次，是防止财务信息不对称的最低成本保险。</div>
+<p><span class="lbl">机制。</span>一方减少工作去育儿或照顾老人，账面上只少了几年工资，真实成本还有：停掉的退休供款与它几十年的复利、回到职场后更低的薪资曲线、更少的社保缴费记录。这些都落在一个人身上，好处却归家庭。与此同时，夫妻间常见<strong>财务信息不对称</strong>：一人管钱、另一人不知道账户和密码——遇到身故、失能或离婚时，后者最脆弱。</p>
+<p><span class="lbl">可执行。</span>照护一方的补偿：在职一方为其供款<strong>配偶 IRA</strong>（合报时无收入配偶也可凭对方收入供款）；双方个人零花<strong>等额</strong>；照护一方同样要有寿险与伤残险覆盖（Day 13）；美国社保另有配偶福利，最多可达对方全额退休福利的一半。每月 30 分钟会议，固定议程：</p>
+<div class="formula">5 分钟看数字 → 10 分钟未来 30 天大额支出 → 10 分钟本月主题（轮换：保险 / 税 / 受益人）→ 5 分钟各提一个担心</div>
+<p>再约定一条「单笔超过某个金额先商量」的门槛，两人都知道全部账户与密码库的位置。</p>
+<div class="miss"><span class="lbl">常见误区：</span>吵完架才谈钱。在情绪高点谈钱只会谈出输赢；固定时间、固定议程，才能把钱从冲突话题变成例行公事。</div>
+<div class="do"><span class="lbl">本周一试：</span>在日历上建一个每月重复的 30 分钟会议，第一次只做「互相列出所有账户」。<b>思考题：</b>如果管钱的那位明天出事，另一位多久能接手？</div>
+</div>
+<div class="tech">
+<h4>给科技高薪人员的提示</h4>
+<p class="cap">本系列每期一条，聚焦股权薪酬 / 高税负 / 高波动收入这个群体的特殊处境。</p>
+<ul>
+<li><b>双职工科技夫妻最容易落在惩罚区。</b>两份相近的高收入叠加，会同时碰上最高税档不翻倍、SALT 上限合报与单身相同、NIIT 门槛不翻倍——RSU 归属和股票卖出还会推高同一年的收入。规划卖股和行权时按<strong>家庭</strong>口径算，别各算各的。</li>
+<li><b>共有财产州里，未归属股权也可能部分算共同财产。</b>婚前授予、婚后归属的 RSU 或期权，加州等州法院常按服务时间比例拆分婚前与婚后部分。婚前协议或离婚谈判里要单独写清。</li>
+<li><b>同一行业 = 同一风险两次。</b>两人都在科技公司、都拿股权，家庭的工资、持股和人力资本可能押在同一个行业周期上。家庭应急金取上限，并把集中度按家庭合计看。</li>
+<li><b>结婚后马上更新受益人和福利选项。</b>401(k) 受益人、两家雇主的医疗计划（谁加入谁的家庭计划、HSA 家庭供款上限两人合用），都不会因为结婚自动调好。</li>
+</ul>
+</div>
+<h2 class="section">十条要点</h2>
+<ol class="takeaways">
+<li>三账户制让共同账户承担共同支出、两个个人账户各自支配，把伴侣间要谈的问题缩小到注入比例。</li>
+<li>收入差距明显时按税后收入比例注入共同账户，按税前收入算会高估高税档一方的可支配额。</li>
+<li>家庭财务进度用家庭净值除以家庭年支出和家庭储蓄率衡量，不用「几倍家庭年收入」。</li>
+<li>美国报税身份按当年 12 月 31 日的婚姻状态决定全年，已婚者只能选合并申报或分别申报。</li>
+<li>收入一高一低的夫妻合并申报常有婚姻红利，两份相近的高收入叠加则可能出现婚姻惩罚。</li>
+<li>最高两档税率、SALT 抵扣上限和 NIIT 门槛对合并申报都不是单身的两倍，是婚姻惩罚的主要来源。</li>
+<li>共有财产州夫妻的共有财产在一方去世时两半都可重置税基，普通法州共同持有通常只重置去世一方那一半。</li>
+<li>婚前财产与共同资金混用可能失去个人财产属性，想保留就单独开户并留下记录。</li>
+<li>401(k) 配偶权利在婚前协议里放弃无效，必须婚后由配偶另签同意书。</li>
+<li>照护家庭的一方可通过合并申报下的配偶 IRA、等额零花和自己的寿险伤残险得到补偿，夫妻每月开 30 分钟固定议程的财务会议。</li>
+</ol>
+<h2 class="section">深入思考</h2>
+<details>
+<summary>什么时候该合并财务？要不要等到结婚？</summary>
+<div class="body">法律只在结婚时改写规则，但财务纠缠早就开始了：同居、合租、一起买车。一个实用顺序是<strong>先透明、后合并</strong>——先互相公开收入、负债和信用状况（Day 6），再开共同账户付共同支出，最后才谈资产合并。没结婚的伴侣没有配偶继承权、没有医疗代理权，相关文件要自己补（Day 20）。</div>
+</details>
+<details>
+<summary>收入高的一方是否「理应」多拿个人零花？</summary>
+<div class="body">这是价值观问题，没有标准答案。比例注入解决的是共同支出怎么分；个人零花是否等额，取决于你们把婚姻看成合伙还是一体。值得警惕的是<strong>收入与话语权挂钩</strong>：如果一方因为赚得少就不敢提消费需求，那这套系统在财务上平衡、在关系上已经失衡。</div>
+</details>
+<details>
+<summary>伴侣带着大额债务进入婚姻怎么办？</summary>
+<div class="body">在普通法州，婚前债务原则上仍归个人；共有财产州里婚后形成的债务可能被视为共同债务，规则各州差异大。务实做法是：婚前把债务摊开、约定还款来源（个人账户还是共同账户），高息债务优先按 Day 5 的雪崩法处理。隐瞒债务比债务本身更伤关系。</div>
+</details>
+<details>
+<summary>这套架构对同居未婚、再婚家庭适用吗？</summary>
+<div class="body">三账户制和每月对齐完全适用；税和产权部分不适用或更复杂。同居伴侣各自按单身报税，没有共有财产保护；再婚家庭常要在新配偶和前段婚姻子女之间平衡，婚前协议、信托和受益人指定的作用更大。这类情况建议找律师按所在州规则落地。</div>
+</details>
+<div class="disc">
+本站为循证的个人理财<strong>教育</strong>，不构成个性化投资 / 税务 / 法律建议；婚姻财产、婚前协议与报税身份的效力高度依赖所在州法律和当年税法，执行前请咨询持牌律师与税务专业人士。文中注入规则与会议议程是说明性框架，不针对任何个人情况。默认以美国账户与税制为背景，中美差异处已标注。
+</div>
+</div>
+<script src="https://hub.cissychen.com/comments.js" defer></script>
+<script src="https://hub.cissychen.com/search.js" defer></script>
+<script src="https://hub.cissychen.com/index-button.js" defer></script>
+<script src="https://hub.cissychen.com/i18n-tts.js" defer></script>
+</body>
+</html>
